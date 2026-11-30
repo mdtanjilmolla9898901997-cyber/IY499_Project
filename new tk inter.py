@@ -17,16 +17,16 @@ def save():
 def show():
     box.delete(0, tk.END)
 
-    with open("matches.csv", "r") as file:
-        reader = csv.reader(file)
+    try: 
 
-        for row in reader:
+        with open("matches.csv", "r", newline="") as file:
+            for row in csv.reader(file):   reader = csv.reader(file)
             box.insert(
                 tk.END,
                 f"{row[0]} {row[2]} - {row[3]} {row[1]}"
             )
-
-
+    except FileNotFoundEror:
+        box.insert(tk.END, "No matches saved yet")
 root = tk.Tk()
 root.title("Football Match Tracker")
 
